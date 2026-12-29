@@ -1,0 +1,240 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+    <img src="assets/banner-light.png" alt="Brand Lead Agent: Keep a brand consistent: reference card, reviews and audits. An open-source AI agent skill." width="100%">
+  </picture>
+</p>
+
+# Brand Lead Agent: AI brand management agent
+
+**Brand Lead Agent** is a free, open-source AI agent skill. It keeps a brand reference card, briefs and reviews every visual, plans launch assets and audits for drift. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-30363d)](LICENSE) [![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-30363d)](CHANGELOG.md) [![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-30363d)](skills/brand-lead-agent/SKILL.md) [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-30363d)](.claude-plugin/plugin.json) [![Checks](https://github.com/bhaweshtibrewal/brand-lead-agent/actions/workflows/check.yml/badge.svg)](https://github.com/bhaweshtibrewal/brand-lead-agent/actions/workflows/check.yml)
+
+> **Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills**
+
+## Quick install
+
+```bash
+npx skills add bhaweshtibrewal/brand-lead-agent
+```
+
+It works as a Claude skill and a Claude Code plugin. The routes for ChatGPT, Gemini, Codex, Cursor, GitHub Copilot
+and local agents are under [Use it with](#use-it-with). Every install route is under [Install](#install).
+
+## What it does
+
+The Brand Lead agent keeps the brand consistent everywhere.
+
+1. **What may be shown.** Confirms what the art may reveal today and which asset set is approved.
+2. **Brand reference card.** Logo, colour roles, type, imagery, voice and naming rules and don'ts on one page.
+3. **Contrast by calculation.** `contrast_check.py` prints the WCAG ratio and AA or AAA pass for two colours or a
+   whole palette.
+4. **Asset briefs.** Platform, exact size, safe areas, theme, words and a checkable "done when".
+5. **Brand review.** Identity, readability, content and technical checks, ending in `SHIP`, `FIX` or `HOLD`.
+6. **Separate identities.** Keeps a person's own look and the company's look apart.
+7. **Launch set and audit.** Every launch asset, including favicons, social preview and directory squares, with an
+   upload list. A monthly drift audit.
+8. **Identity card and claim limits.** A one-line definition every page copies, a table of what the brand is and is not, the highest claim allowed per claim type, a dated facts list, a quality gate and a voice spec on a few scales.
+
+A worked invented audit ships in `references/worked-example.md`.
+
+## When to use it
+
+The skill loads when a request looks like one of these:
+
+- "Write our brand guidelines" or "make a brand reference card."
+- "Brief the designer on a LinkedIn banner."
+- "Review these social images before we post them."
+- "We launch next week. What assets do we need?"
+- "Our founder's personal posts and the company's posts look the same. Separate them."
+- "Audit the brand across the site and our profiles."
+
+## Example prompts
+
+```text
+Write our brand reference card from the site's CSS tokens, with voice and naming rules.
+
+Check every text and background pair in palette.txt for WCAG AA.
+
+Brief the designer on a professional network company cover and a link preview image.
+
+We launch next week. List every asset we need, including the ones teams forget.
+
+Audit the brand across the site and our profiles in both themes.
+
+Write our identity card and a claim limits table, then review this launch post against it.
+```
+
+## How it works
+
+1. The skill is one folder: `skills/brand-lead-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is Markdown plus one standard-library Python script (`contrast_check.py`) that runs only when you call it. No account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never change the logo, core colours, fonts or overall look without the owner's yes.
+- Anything public under the company's or a person's name, and any upload to their accounts, is their call. You prepare it.
+- No paid fonts, stock or tools without approval.
+- Check contrast by calculation, not by eye.
+
+## First run
+
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/brand-lead-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It finds your logo files, palette and fonts, then asks which contrast level text must meet and who approves changes. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
+
+## Use it with
+
+Brand Lead Agent is one folder in the open Agent Skills format (`skills/brand-lead-agent/SKILL.md`), so any agent that loads that format can use it as a skill. The routes below follow each tool's own docs. This repo's CI checks the format with the Agent Skills validator.
+
+| Where | How to add it | Docs |
+|---|---|---|
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install brand-lead-agent@xtarvrse-skills` or copy `skills/brand-lead-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude apps (web, desktop, mobile) | Zip `skills/brand-lead-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
+| Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
+| ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
+| ChatGPT (other plans) | Attach `SKILL.md` to a project or a custom GPT and ask it to follow the file | n/a |
+| Gemini app (web, Mac, mobile; 18 or over) | Upload `SKILL.md`, the folder or a `.zip` of it on the Skills page | [Skills for Gemini Apps](https://support.google.com/gemini/answer/17094296) |
+| Codex (CLI, IDE extension, app) | Copy the folder into `.agents/skills/` in the repo or `~/.agents/skills/` | [Codex skills](https://learn.chatgpt.com/docs/build-skills) |
+| Antigravity and Gemini CLI | Copy the folder into `.agents/skills/` in the workspace or `~/.agents/skills/` | [Antigravity skills](https://antigravity.google/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
+| Cursor (now Grok Build) | Copy the folder into `.agents/skills/` or `~/.cursor/skills/` | [Skills](https://docs.grok.com/build/agents-window/skills) |
+| GitHub Copilot (VS Code, CLI, cloud agent, JetBrains) | Copy the folder into `.github/skills/`, `.agents/skills/` or `~/.copilot/skills/` | [About agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
+| Windsurf (now Devin Desktop) | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Skills](https://docs.devin.ai/desktop/cascade/skills) |
+| OpenCode, goose and other local agents | Copy the folder into `.agents/skills/` or `~/.agents/skills/`; on a local model run `ollama launch opencode` | [OpenCode skills](https://opencode.ai/docs/skills/), [goose skills](https://goose-docs.ai/docs/guides/context-engineering/using-skills), [Ollama](https://docs.ollama.com/integrations) |
+| Any other agent | Point it at `AGENTS.md`, or paste `SKILL.md` into its instructions | [AGENTS.md](https://agents.md) |
+
+One copy into the shared `.agents/skills/` folder serves Codex, Antigravity, Gemini CLI, GitHub Copilot, Devin Desktop, OpenCode and goose:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/brand-lead-agent
+mkdir -p ~/.agents/skills && cp -R brand-lead-agent/skills/brand-lead-agent ~/.agents/skills/
+```
+
+Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
+
+## FAQ
+
+### What is Brand Lead Agent?
+
+Brand Lead Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It keeps a brand reference card, briefs and reviews every visual, plans launch assets and audits for drift.
+
+### Is Brand Lead Agent a Claude skill?
+
+Yes. Brand Lead Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+
+### Does Brand Lead Agent work with ChatGPT and Gemini?
+
+Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On a ChatGPT plan without skills, attach `SKILL.md` to a project or a custom GPT and ask it to follow the file. Every route is under [Use it with](#use-it-with).
+
+### Does Brand Lead Agent work with Codex, Cursor, GitHub Copilot or Gemini CLI?
+
+Yes. Each of them loads Agent Skills folders, per its own docs. Copy `skills/brand-lead-agent/` into `.agents/skills/` in your project, or into `~/.agents/skills/` for every project. Cursor is now called Grok Build, and Gemini CLI is being replaced by Antigravity, which reads the same folder. Any other coding agent can follow `AGENTS.md`.
+
+### Can Brand Lead Agent run with a local model?
+
+Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into `~/.agents/skills/`, then start the agent on a local model, for example with `ollama launch opencode`.
+
+### How is Brand Lead Agent installed?
+
+Run `npx skills add bhaweshtibrewal/brand-lead-agent`. The other routes are under [Install](#install): the Claude Code plugin marketplace, a manual copy or `AGENTS.md`.
+
+### Is Brand Lead Agent free?
+
+Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
+
+## Install
+
+### 1. From the Xtarvrse marketplace (all skills)
+
+```text
+/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
+/plugin install brand-lead-agent@xtarvrse-skills
+```
+
+### 2. From this repo alone
+
+```text
+/plugin marketplace add bhaweshtibrewal/brand-lead-agent
+/plugin install brand-lead-agent@brand-lead-agent
+```
+
+### 3. `npx skills add`
+
+```bash
+npx skills add bhaweshtibrewal/brand-lead-agent
+```
+
+### 4. Manual copy
+
+```bash
+git clone https://github.com/bhaweshtibrewal/brand-lead-agent
+cp -R brand-lead-agent/skills/brand-lead-agent ~/.claude/skills/
+```
+
+For one project only, copy into `<project>/.claude/skills/` instead.
+
+### 5. Codex, Gemini CLI, Cursor, Copilot and other agents
+
+Copy `skills/brand-lead-agent/` into `.agents/skills/` (one project) or `~/.agents/skills/` (all projects). The route for each
+tool is under [Use it with](#use-it-with). An agent that does not load skills can follow `AGENTS.md`.
+
+Installer commands change between versions. If one fails, check it against your tool's docs.
+
+## Repo layout
+
+```text
+skills/brand-lead-agent/SKILL.md          the workflow (Agent Skills format)
+skills/brand-lead-agent/scripts/contrast_check.py  WCAG contrast for two colours or a palette
+skills/brand-lead-agent/references/       playbooks, templates and checklists the workflow loads
+AGENTS.md                         the same workflow for other agents
+tests/                            offline tests: python3 tests/run_all.py
+tools/check_repo.py               lint: leaks, ids, contact details, house style
+.claude-plugin/plugin.json        plugin manifest
+.claude-plugin/marketplace.json   single-plugin marketplace
+.github/workflows/check.yml       CI: lint, skill format check, gitleaks
+CHANGELOG.md                      release notes
+assets/                           banner and social preview images
+llms.txt                          a short map of this repo for coding agents
+CITATION.cff                      how to cite this repo
+.github/repo-meta.json            GitHub description and topics
+```
+
+## Checking the repo
+
+```bash
+export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
+python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
+gitleaks detect --source .
+pip install skills-ref && agentskills validate skills/brand-lead-agent   # the skills-ref package installs agentskills
+```
+
+In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
+allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+## About the maker
+
+Built by **Bhawesh Tibrewal**, an AI entrepreneur helping the world adapt to AI. His ventures:
+
+- **[Xtarvrse](https://xtarvrse.com)**: starts and runs AI companies, one for each problem people face with AI.
+- **[Quayutec](https://quayutec.com)**: one room where AI agents, tools and people work together.
+- **[Xtarwall](https://xtarwall.com)**: agentic security for everything you ship.
+
+Want help getting more from this skill, or a version tuned to your team? Connect with Bhawesh on
+[LinkedIn](https://www.linkedin.com/in/bhaweshtibrewal), [GitHub](https://github.com/bhaweshtibrewal) or
+[bhaweshtibrewal.com](https://bhaweshtibrewal.com).
+
+## Licence
+
+Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION.cff`.
+
+Brand Lead Agent, Copyright 2026 Bhawesh Tibrewal.
+
+> **Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills**

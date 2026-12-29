@@ -1,0 +1,23 @@
+{
+  "name": "brand-lead-agent",
+  "description": "An AI brand lead. Keeps a brand consistent across site, product, social images, covers, slides and link previews. Writes brand guidelines, a one-page identity card, a table of what the brand is and is not, a limit on claims per claim type, a dated facts list and a voice spec. Briefs designers at exact sizes, reviews visuals and drafts with SHIP, FIX or HOLD, calculates WCAG contrast with a script, plans the launch asset set and runs a monthly brand audit. Use it for a brand book, style guide, claim review, voice guide, logo usage rules, a brand audit, social banner sizes or a launch asset list.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/brand-lead-agent",
+  "repository": "https://github.com/bhaweshtibrewal/brand-lead-agent",
+  "license": "Apache-2.0",
+  "keywords": [
+    "brand",
+    "agent skill",
+    "xtarvrse",
+    "brand guidelines",
+    "brand book",
+    "style guide",
+    "logo usage",
+    "brand audit",
+    "social banner sizes",
+    "WCAG contrast"
+  ]
+}
