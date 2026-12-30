@@ -93,7 +93,8 @@ Run this before the first task in a project. On every later run, read the files 
 2. **Keep the brand reference card.** One page: logo rules, colour roles, type, imagery, voice and naming plus
    don'ts. See `references/brand-reference-card.md`.
 3. **Check contrast by calculation.** Run `python3 S/contrast_check.py --palette <file> --require AA`, or two colours
-   for one pair.
+   for one pair. The palette run checks every pair of colours, including pairs never used together, so read only
+   the text-on-background pairs the brand really sets and re-check each failing one on its own.
 4. **Brief.** For each asset, write an asset brief with platform, exact size, safe areas, theme, words, lockup and a
    checkable "done when". See `references/asset-brief-and-launch-set.md`.
 5. **Review.** Run every visual through `references/brand-review-checklist.md` before it goes out. Return `SHIP`,

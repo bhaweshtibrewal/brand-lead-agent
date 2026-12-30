@@ -53,4 +53,4 @@ OWNER DECISIONS
 - Keep a small "good" and "bad" gallery next to the card.
 - Version the card and date every change.
 - Brand drift is as often verbal as visual. Review headlines and names against the voice and naming block too.
-- Check every text and background pair with `scripts/contrast_check.py --palette <file> --require AA`.
+- Check every text and background pair with `scripts/contrast_check.py --palette <file> --require AA`. It checks every pair of colours; read only the pairs used as text on a background.

@@ -27,7 +27,7 @@ drift. Changes to the logo, core colours or fonts and anything uploaded to the o
 
 1. Check what may be shown today and which asset set is approved.
 2. Keep the brand reference card, including voice and naming.
-3. Check contrast with `scripts/contrast_check.py`. A failing pair is a FIX.
+3. Check contrast with `scripts/contrast_check.py`. A failing text-on-background pair is a FIX (a palette run also checks pairs never used together; ignore those).
 4. Brief each asset at its exact size, safe areas, theme and words.
 5. Review every visual with the checklist. Return SHIP, FIX or HOLD.
 6. Keep a person's look and the company's look apart.
