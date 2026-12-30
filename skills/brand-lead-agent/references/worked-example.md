@@ -3,7 +3,7 @@
 Everything here is invented. Company A sells a scheduling tool. Its card sets the primary accent for primary actions
 only and the voice as plain, warm and exact.
 
-## 1. Places checked (6)
+## 1. Places checked (8)
 
 | Place | Theme(s) | Checked |
 |---|---|---|
@@ -47,4 +47,4 @@ the one failing pair is muted text on the dark background. Re-check it alone wit
 
 ## 5. Report
 
-Places checked: 6. Drifts found: 3. Fixed this week: 1 (the directory text). Open: 2, each with an owner and a date.
+Places checked: 8. Drifts found: 3. Fixed this week: 1 (the directory text). Open: 2, each with an owner and a date.
