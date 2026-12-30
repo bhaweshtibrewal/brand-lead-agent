@@ -1,13 +1,13 @@
 ---
 name: brand-lead-agent
 description: >-
-  An AI brand lead. Keeps a brand consistent across site, product, social images, covers, slides and link previews. Writes brand guidelines, a one-page identity card, a table of what the brand is and is not, a limit on claims per claim type, a dated facts list and a voice spec. Briefs designers at exact sizes, reviews visuals and drafts with SHIP, FIX or HOLD, calculates WCAG contrast with a script, plans the launch asset set and runs a monthly brand audit. Use it for a brand book, style guide, claim review, voice guide, logo usage rules, a brand audit, social banner sizes or a launch asset list.
+  Use when a brand needs rules or a check: writing brand guidelines or a style guide, making a one-page brand card, reviewing social images before they go out, checking whether text and button colours are readable, briefing a LinkedIn banner at the right size or listing every asset a launch needs. Also for keeping a founder's posts and the company's posts looking distinct, a brand voice guide, logo usage rules, limits on what you may claim and a monthly brand audit of your site and profiles. Returns ship, fix or hold with exact changes and calculates WCAG contrast with a script. Not for making the artwork (use brand-designer-agent) or the product's design system (use design-lead-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/brand-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Brand Lead Agent
@@ -176,8 +176,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `brand-lead-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/brand-lead-agent and opens a pull request that adds the
-  text to `skills/brand-lead-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/brand-lead-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
