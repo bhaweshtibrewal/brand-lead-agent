@@ -1,6 +1,6 @@
 # Brand Lead Agent
 
-> Brand Lead Agent: AI brand management agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It keeps a brand consistent across site, product, social images, covers, slides and link previews. Free under Apache-2.0.
+> Brand Lead Agent: AI brand management agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See which of your brand colours people cannot read and the shade that works. Returns ship, fix or hold with exact changes and calculates WCAG contrast with a script. Brings one completely filled card to copy. Free under Apache-2.0.
 
 Brand Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/brand-lead-agent. Apache-2.0. See NOTICE.
