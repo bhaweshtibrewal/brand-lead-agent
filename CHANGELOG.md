@@ -2,6 +2,12 @@
 
 All notable changes to Brand Lead are listed here. Versions follow semantic versioning.
 
+## v0.6.1
+
+- The page has a new title: "Brand Lead: one clear rulebook for how your brand looks and sounds". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.6.0
 
 - Fixed: a palette line the script could not read (`#dddddd99`, `rgb(200,200,200)`) was left out without a word and the run said
