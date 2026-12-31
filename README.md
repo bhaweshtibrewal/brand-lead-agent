@@ -19,24 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Brand Lead Agent** is a free, open-source AI agent skill. It keeps a brand reference card, briefs and reviews every visual, plans launch assets and audits for drift. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Brand Lead Agent** is a free, open-source AI agent skill. It keeps your brand on one page (colours, voice, pictures and the claims you can back up), checks which colours people can read, reviews every visual and plans the launch assets. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**White text on your brand colour: can people read it, and which shade would work?**
-
-```text
-$ python3 scripts/contrast_check.py --palette palette.txt --suggest
-paper on amber: 2.18:1  AA FAIL  AA-large FAIL  AAA FAIL  AAA-large FAIL
-  paper on amber passes with amber #9b6a08
-```
-
-Shortened, from the [filled brand card](skills/brand-lead-agent/references/filled-brand-card.md): one complete page for an
-invented company with its colours, its voice in "so we write" and "not" and five texts before and after. Copy it and change
-the lines.
-
-What the script does not see: text over a photo or a gradient, the size a platform shows the image at and whether a colour
-looks good.
 
 <h3>Check one colour pair</h3>
 
@@ -101,6 +86,12 @@ python3 ../skills/brand-lead-agent/scripts/contrast_check.py '#8A8A8A' '#FFFFFF'
 ```
 
 </details>
+
+## What the script does not do
+
+`contrast_check.py` does not see text over a photo or a gradient, the size a platform shows the image at and whether a colour looks
+good. A complete page for an invented company is in the
+[filled brand card](skills/brand-lead-agent/references/filled-brand-card.md). Copy it and change the lines.
 
 ## Quick install
 
