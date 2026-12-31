@@ -8,7 +8,7 @@
     {
       "name": "brand-lead-agent",
       "source": "./",
-      "description": "Use when a brand needs rules or a check: writing brand guidelines or a style guide, making a one-page brand card, reviewing social images before they go out, checking whether text and button colours are readable, briefing a LinkedIn banner at the right size or listing every asset a launch needs. Also for keeping a founder's posts and the company's posts looking distinct, a brand voice guide, logo usage rules, limits on what you may claim and a monthly brand audit of your site and profiles. Returns ship, fix or hold with exact changes and calculates WCAG contrast with a script. Not for making the artwork (use brand-designer-agent) or the product's design system (use design-lead-agent)."
+      "description": "Use when a brand needs rules or a check: writing brand guidelines or a style guide, making a one-page brand card from your site, reviewing social images before they go out, checking whether text and button colours are readable and which colour would pass, briefing a LinkedIn banner at the right size or listing every asset a launch needs. Also for keeping a founder's posts and the company's posts looking distinct, a brand voice guide, logo usage rules, limits on what you may claim and a monthly brand audit of your site and profiles. Returns ship, fix or hold with exact changes and calculates WCAG contrast with a script. Brings one completely filled card to copy. Not for making the artwork (use brand-designer-agent) or the product's design system (use design-lead-agent)."
     }
   ]
 }

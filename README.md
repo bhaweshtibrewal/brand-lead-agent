@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Brand Lead Agent: Keep a brand consistent: reference card, reviews and audits. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Brand Lead Agent: See which of your brand colours people cannot read and the shade that works. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Brand Lead Agent: AI brand management agent
 
-<h3>The brand lead that measures what others judge by eye.</h3>
+<h3>See which of your brand colours people cannot read and the shade that works.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of contrast_check.py: white text on a light blue button fails AA, then a darker blue passes with white and with black." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of contrast_check.py on an invented brand: nine colour pairs pass, light text on amber fails and the nearest amber that passes is printed." width="100%"></picture></p>
 
 </div>
 
@@ -23,11 +23,11 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Check one colour pair</h3>
+<h3>Your voice, written down</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Check one colour pair: a captured run" width="470">
+<img align="right" src="assets/row-1.svg" alt="Your voice, written down: quoted from the worked example" width="470">
 
-Give it a text colour and a background to see whether people can read it at normal and at large size.
+A filled card shows how the brand writes, with the text before and after.
 
 <br clear="all">
 
@@ -80,18 +80,10 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/brand-lead-agent
 cd brand-lead-agent/examples
-python3 ../skills/brand-lead-agent/scripts/contrast_check.py --palette before/button.txt --require AA
-python3 ../skills/brand-lead-agent/scripts/contrast_check.py --palette after/button.txt --require AA
-python3 ../skills/brand-lead-agent/scripts/contrast_check.py '#8A8A8A' '#FFFFFF' --require AA
+python3 ../skills/brand-lead-agent/scripts/contrast_check.py --palette pinewick.txt --suggest --require AA
 ```
 
 </details>
-
-## What the script does not do
-
-`contrast_check.py` does not see text over a photo or a gradient, the size a platform shows the image at and whether a colour looks
-good. A complete page for an invented company is in the
-[filled brand card](skills/brand-lead-agent/references/filled-brand-card.md). Copy it and change the lines.
 
 ## Quick install
 
@@ -175,6 +167,17 @@ Audit the brand across the site and our profiles in both themes.
 
 Write our identity card and a claim limits table, then review this launch post against it.
 ```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`contrast_check.py` does not see text over a photo or a gradient, the size a platform shows the image at and whether a colour looks
+good. A complete page for an invented company is in the
+[filled brand card](skills/brand-lead-agent/references/filled-brand-card.md). Copy it and change the lines.
 
 </details>
 
