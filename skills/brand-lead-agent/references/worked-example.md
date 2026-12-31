@@ -28,7 +28,8 @@ background-dark on text: 1.04:1  AA FAIL  AA-large FAIL  AAA FAIL  AAA-large FAI
 The palette has five colours, so the script checks all 10 pairs, including pairs nobody uses together (dark text on the
 dark background, text on muted text). Only the pairs the brand actually sets as text on a background count. Of those
 the one failing pair is muted text on the dark background. Re-check it alone with
-`contrast_check.py <muted-text hex> <background-dark hex> --require AA`.
+`contrast_check.py <muted-text hex> <background-dark hex> --require AA`. Better: write the pairs in use
+into the palette file (`muted-text on background-dark`). Then only those are checked.
 
 ## 3. Drift log (3 found)
 

@@ -1,6 +1,6 @@
 # Brand reference card
 
-One page. Designers and agents read it before every asset.
+The blank form. See `filled-brand-card.md` for a complete one. One page. Designers and agents read it before every asset.
 
 ```
 BRAND REFERENCE CARD, version <n>, <date>
@@ -53,4 +53,4 @@ OWNER DECISIONS
 - Keep a small "good" and "bad" gallery next to the card.
 - Version the card and date every change.
 - Brand drift is as often verbal as visual. Review headlines and names against the voice and naming block too.
-- Check every text and background pair with `scripts/contrast_check.py --palette <file> --require AA`. It checks every pair of colours; read only the pairs used as text on a background.
+- Check the pairs you use with `scripts/contrast_check.py --palette <file> --suggest`. Write them in the file: `muted on paper`.

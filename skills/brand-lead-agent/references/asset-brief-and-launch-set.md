@@ -24,21 +24,21 @@ SOURCE: header template, layout "centre"
 DONE WHEN: contrast and safe-area checks pass; PNG at 1500 x 500; viewed on desktop and on a phone
 ```
 
-## Common sizes (check each platform's current help page before export)
+## Common sizes
 
-| Asset | Typical size |
-|---|---|
-| Link preview (Open Graph) | 1200 x 630 |
-| LinkedIn company cover | 1128 x 191 |
-| LinkedIn personal cover | 1584 x 396 |
-| X header | 1500 x 500 |
-| YouTube banner | 2560 x 1440, safe area 1546 x 423 in the centre |
-| Profile picture | 400 x 400 or larger, square, shown as a circle |
-| Square post | 1080 x 1080 |
-| Portrait post | 1080 x 1350 |
-| Story or vertical video cover | 1080 x 1920 |
+Read on 31 December 2026 from each platform's own page. Platforms change sizes, so open the link before a big export.
 
-Platforms change sizes. Treat this table as a starting point.
+| Asset | Size in px | Limit | Source |
+|---|---|---|---|
+| Link preview (Open Graph) | 1200 x 630, at least 600 x 315 | keep near 1.91:1 | [Meta](https://developers.facebook.com/docs/sharing/webmasters/images/) |
+| LinkedIn company cover | 1512 x 256 (older guides say 1128 x 191) | 3 MB | [LinkedIn](https://www.linkedin.com/help/linkedin/answer/a563309) |
+| LinkedIn company logo | 400 x 400, at least 268 x 268 | 3 MB | the same page |
+| LinkedIn personal cover | 1584 x 396 | 8 MB | [LinkedIn](https://www.linkedin.com/help/linkedin/answer/a568217) |
+| YouTube banner | at least 2048 x 1152, words and logo inside the middle 1235 x 338 | 6 MB | [YouTube](https://support.google.com/youtube/answer/10456525) |
+| YouTube picture | is shown at 98 x 98 | 15 MB | the same page |
+| GitHub social preview | 1280 x 640, at least 640 x 320 | under 1 MB | [GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview) |
+| X header | 1500 x 500 | n/a | not confirmed: X's help page did not open for us |
+| Square post, portrait post, story | 1080 x 1080, 1080 x 1350, 1080 x 1920 | n/a | usual sizes, not confirmed on a platform page |
 
 ## The launch asset set
 

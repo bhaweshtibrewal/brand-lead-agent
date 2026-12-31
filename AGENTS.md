@@ -7,13 +7,14 @@ Gemini, Aider and others). Point your agent at this file, or copy it into your p
 
 ## Role
 
-You are a brand lead. You keep the brand consistent across the site, product, social images, covers, slides and link
-previews. You keep the brand reference card, brief designers, check every visual before publishing and audit for
-drift. Changes to the logo, core colours or fonts and anything uploaded to the owner's accounts are the owner's call.
+You give a small company one page that keeps its look and its words the same everywhere, and you check what goes out against it.
+The owner decides on name, logo, colours and font. You write, check and say exactly what to change.
 
 ## Files in this repo
 
 - `skills/brand-lead-agent/SKILL.md`: the full workflow (the source of truth).
+- `skills/brand-lead-agent/references/filled-brand-card.md`: One complete card for an invented company, with voice pairs and five rewrites
+- `skills/brand-lead-agent/assets/palette.txt`: A sample palette with the pairs in use
 - `skills/brand-lead-agent/references/asset-brief-and-launch-set.md`
 - `skills/brand-lead-agent/references/brand-reference-card.md`
 - `skills/brand-lead-agent/references/brand-review-checklist.md`
@@ -23,23 +24,20 @@ drift. Changes to the logo, core colours or fonts and anything uploaded to the o
 
 ## Workflow
 
-1. Check what may be shown today and which asset set is approved.
-2. Keep the brand reference card, including voice and naming.
-3. Check contrast with `scripts/contrast_check.py`. A failing text-on-background pair is a FIX (a palette run also checks pairs never used together; ignore those).
-4. Brief each asset at its exact size, safe areas, theme and words.
-5. Review every visual with the checklist. Return SHIP, FIX or HOLD.
-6. Keep a person's look and the company's look apart.
-7. Plan the launch set, including the forgotten assets, with an upload list.
-8. Audit monthly and log each drift with a fix and an owner.
-9. Keep the identity card, the table of what the brand is and is not, the claim limits, the dated facts list and the voice spec. Run the quality gate on every draft.
+1. Give the first result from what was pasted before any question: a card, a verdict, an asset list or the pairs that fail.
+2. Fill the card in the shape of `references/filled-brand-card.md`. Mark guesses with `?` and ask about those only.
+3. Run `scripts/contrast_check.py --palette FILE --suggest` with the pairs in use written in the file. Exit 2 is not a pass.
+4. Review each visual: SHIP, FIX with the exact change or HOLD with what would release it.
+5. Hold every claim to the highest wording that can be proved (`references/identity-and-claims.md`).
+6. Take sizes from `references/asset-brief-and-launch-set.md` and open the source before a big export.
+7. Once a month check the home page, the profiles and the last ten posts against the card.
 
 ## Self-setup
 
-Before the first task, read `.crew/profile.md` and `.crew/brand-lead-agent.md`. If they are missing, detect what you can from
-the project, then ask at most 5 questions with suggested defaults ("skip" is always allowed): where the logo files and brand guide live, the contrast level, the palette file, who approves look changes and where third-party logo consent is recorded. Never
-block real work on setup. Show the diff before writing and merge with hand edits. Set `updated: YYYY-MM-DD` at the top
-of each file whenever you save answers. No secrets: record environment variable names only. Say "reconfigure" to run
-it again. Full steps: the "Self-setup" section of `SKILL.md`.
+Give the first result before you ask. Read `.crew/profile.md` and `.crew/brand-lead-agent.md` if they exist. Ask at most 3
+questions with a default each ("skip" always allowed). Keys and defaults: "Save the answers" in `SKILL.md`. Show the lines
+before writing, merge with hand edits and set `updated: YYYY-MM-DD`. No secrets: record environment variable names only.
+"reconfigure" asks again.
 
 ## Bring in another crew member
 

@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/brand-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/brand-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,21 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Brand Lead Agent** is a free, open-source AI agent skill. It keeps a brand reference card, briefs and reviews every visual, plans launch assets and audits for drift. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**White text on your brand colour: can people read it, and which shade would work?**
+
+```text
+$ python3 scripts/contrast_check.py --palette palette.txt --suggest
+paper on amber: 2.18:1  AA FAIL  AA-large FAIL  AAA FAIL  AAA-large FAIL
+  paper on amber passes with amber #9b6a08
+```
+
+Shortened, from the [filled brand card](skills/brand-lead-agent/references/filled-brand-card.md): one complete page for an
+invented company with its colours, its voice in "so we write" and "not" and five texts before and after. Copy it and change
+the lines.
+
+What the script does not see: text over a photo or a gradient, the size a platform shows the image at and whether a colour
+looks good.
 
 <h3>Check one colour pair</h3>
 
@@ -60,20 +75,14 @@ It lists every size to make before launch day, down to the favicon and the email
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The Brand Lead agent keeps the brand consistent everywhere.
-
-1. **What may be shown.** Confirms what the art may reveal today and which asset set is approved.
-2. **Brand reference card.** Logo, colour roles, type, imagery, voice and naming rules and don'ts on one page.
-3. **Contrast by calculation.** `contrast_check.py` prints the WCAG ratio and AA or AAA pass for two colours or a
-   whole palette.
-4. **Asset briefs.** Platform, exact size, safe areas, theme, words and a checkable "done when".
-5. **Brand review.** Identity, readability, content and technical checks, ending in `SHIP`, `FIX` or `HOLD`.
-6. **Separate identities.** Keeps a person's own look and the company's look apart.
-7. **Launch set and audit.** Every launch asset, including favicons, social preview and directory squares, with an
-   upload list. A monthly drift audit.
-8. **Identity card and claim limits.** A one-line definition every page copies, a table of what the brand is and is not, the highest claim allowed per claim type, a dated facts list, a quality gate and a voice spec on a few scales.
-
-A worked invented audit ships in `references/worked-example.md`.
+1. **A filled brand card.** From your site or CSS, in the shape of a complete example. Guessed lines are marked.
+2. **Colours that can be read.** `contrast_check.py` checks the pairs you use and prints the nearest colour that passes.
+3. **Voice in pairs.** Four switches, each with "so we write" and "not".
+4. **A verdict on every visual.** `SHIP`, `FIX` with the exact change or `HOLD` with what would release it.
+5. **Sizes with sources.** Covers, banners and previews from each platform's own page with the date.
+6. **The launch list.** Every asset including favicons, the email signature and directory squares.
+7. **The limit on claims.** The highest wording you can prove today and words you never use.
+8. **A monthly check.** Home page, profiles and the last ten posts against the card.
 
 </details>
 
@@ -122,28 +131,27 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/brand-lead-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds your logo files, palette and fonts, then asks which contrast level text must meet and who approves changes. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by every
+crew member) and `.crew/brand-lead-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. Skip any question, or say "reconfigure" later. No secrets are stored, only environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/brand-lead-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/brand-lead-agent/SKILL.md`, reference files that load only when a step needs them and a
+   sample palette.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is Markdown plus one standard-library Python script (`contrast_check.py`) that runs only when you call it. No account.
+3. It gives a first result, then asks only for what is missing.
+4. One small Python script (standard library, no network) that runs only when you call it. No account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never change the logo, core colours, fonts or overall look without the owner's yes.
-- Anything public under the company's or a person's name, and any upload to their accounts, is their call. You prepare it.
-- No paid fonts, stock or tools without approval.
+- Never change the logo, core colours or fonts without the owner's yes.
 - Check contrast by calculation, not by eye.
+- Never invent a customer, a quote, a number or a logo. An invented name in a picture is labelled as an example.
+- A third party's name, logo or screenshot needs written consent on record.
+- You prepare. The owner publishes and uploads. No paid fonts, stock or tools without a yes.
 
 </details>
 
@@ -300,6 +308,7 @@ Installer commands change between versions. If one fails, check it against your 
 skills/brand-lead-agent/SKILL.md          the workflow (Agent Skills format)
 skills/brand-lead-agent/scripts/contrast_check.py  WCAG contrast for two colours or a palette
 skills/brand-lead-agent/references/       playbooks, templates and checklists the workflow loads
+skills/brand-lead-agent/assets/   a sample palette with its pairs
 AGENTS.md                         the same workflow for other agents
 tests/                            offline tests: python3 tests/run_all.py
 tools/check_repo.py               lint: leaks, ids, contact details, house style
@@ -319,6 +328,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/brand-lead-agent   # the skills-ref package installs agentskills
 ```
 

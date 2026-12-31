@@ -1,0 +1,19 @@
+ink #14231b
+paper #fbfaf6
+mist #e6ece4
+muted #56635b
+forest #1f5c3a
+night #0d1511
+sage #cfe3d6
+moss #93a89a
+rust #9a3412
+
+ink on paper
+ink on mist
+muted on paper
+muted on mist
+forest on paper
+paper on forest
+sage on night
+moss on night
+rust on paper

@@ -2,6 +2,19 @@
 
 All notable changes to Brand Lead are listed here. Versions follow semantic versioning.
 
+## v0.6.0
+
+- Fixed: a palette line the script could not read (`#dddddd99`, `rgb(200,200,200)`) was left out without a word and the run said
+  "0 of 1 pairs fail". See-through colours, rgb, hsl and oklch are read now. Any other line is listed under NOT CHECKED and the
+  run ends with exit 2. If you relied on an earlier run, run it again.
+- Fixed: a four-digit colour such as `#fffa` ended in a crash.
+- Fixed: the LinkedIn company cover is 1512 x 256 px, the old table said 1128 x 191. Every size now has its source and date, or
+  says that it is not confirmed.
+- New: `references/filled-brand-card.md`, one complete card for an invented company with colours, voice pairs and five rewrites.
+- New: write the pairs you use into the palette file (`muted on paper`) and only those are checked.
+- New: `--suggest` prints the nearest colour that passes, for the text or for the background.
+- `SKILL.md` is shorter and gives a first result before it asks.
+
 ## v0.5.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.
